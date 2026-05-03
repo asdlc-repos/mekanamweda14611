@@ -1,0 +1,25 @@
+{
+  "overview": "A minimal single-page web application that serves a static 'Hello World' greeting to visitors. The architecture consists of a single frontend component built with TypeScript and React, deployed as a static web application. No backend services are required since the greeting is static content rendered directly in the browser.",
+  "requirements": [
+    "The application must display 'Hello World' text when a visitor opens the page",
+    "The greeting must appear immediately upon page load without delays",
+    "The application must be responsive and function correctly on desktop browsers",
+    "The application must be responsive and function correctly on mobile browsers",
+    "The page must display the same greeting consistently on refresh",
+    "The application must include a /health endpoint for monitoring and readiness checks"
+  ],
+  "components": [
+    {
+      "name": "hello-world-app",
+      "componentType": "web-app",
+      "language": "TypeScript / React",
+      "dependsOn": [],
+      "entrypoint": "deployment/web-application",
+      "buildpack": "docker",
+      "appPath": "/hello-world-app",
+      "openAPISpec": "openapi: 3.0.3\ninfo:\n  title: Hello World Web Application\n  version: 1.0.0\n  description: A static web application that displays a Hello World greeting\npaths:\n  /health:\n    get:\n      summary: Health check endpoint\n      description: Returns the health status of the web application\n      operationId: getHealth\n      responses:\n        '200':\n          description: Application is healthy\n          content:\n            application/json:\n              schema:\n                type: object\n                properties:\n                  status:\n                    type: string\n                    example: ok\n                  timestamp:\n                    type: string\n                    format: date-time\n                    example: '2024-01-15T10:30:00Z'\n",
+      "componentAgentInstructions": "Implement a TypeScript React single-page application that displays 'Hello World' to visitors. Use Create React App or Vite as the build tool. The application should render a single component that displays the text 'Hello World' prominently on the page. Ensure the application is responsive using CSS media queries or a CSS framework like Tailwind CSS or Bootstrap to work seamlessly on both desktop and mobile browsers. The page should load quickly with minimal JavaScript bundle size. Include a /health endpoint served by the static server (configure in nginx or the serving layer) that returns JSON with status 'ok' and a timestamp. Use a multi-stage Dockerfile: first stage builds the React app using npm or yarn, second stage serves the built static files using nginx on port 80. The nginx configuration should route /health to a simple health check handler. Ensure the Dockerfile exposes port 80. Add proper meta tags in index.html for mobile responsiveness (viewport meta tag). The 'Hello World' text should be centered both horizontally and vertically on the page with a clean, modern font. Handle page refreshes gracefully by ensuring all routes serve the same index.html. Include basic error boundaries in React to handle any runtime errors gracefully. The application should have no external API dependencies and function entirely as a static site."
+    }
+  ],
+  "sourceSpec": "spec-v1"
+}
